@@ -28,7 +28,6 @@ const players = [
     keyLeft: 'a', keyRight: 'd', hint: 'A and D keys' }
 ];
 
-const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 function pscale() { return Math.min(1, Math.max(0.6, W / 800)); }
 
 let state = 'menu';
@@ -409,23 +408,16 @@ function drawMenu(t) {
   ]);
   ctx.restore();
 
-  const lines = [
+  drawCenteredPanel([
     ['', 90, '#fff'],
     ['', 50, '#fff'],
-    ['Catch stars and gems, dodge grumpy clouds!', Math.min(24, W/24), '#e8e3ff']
-  ];
-  if (isTouch) {
-    lines.push(['Touch your astronaut and slide!', Math.min(22, W/26), '#ffffff']);
-    lines.push(['Aaryan is BLUE, Arhaan is ORANGE', Math.min(22, W/26), players[1].body]);
-    lines.push(['', 20, '#fff']);
-    lines.push(['Tap anywhere to start!', Math.min(26, W/24), '#ffd23f']);
-  } else {
-    lines.push(['Aaryan moves with ARROW KEYS', Math.min(22, W/36), players[0].body]);
-    lines.push(['Arhaan moves with A and D', Math.min(22, W/36), players[1].body]);
-    lines.push(['', 20, '#fff']);
-    lines.push(['Press SPACE or tap to start!', Math.min(26, W/32), '#ffd23f']);
-  }
-  drawCenteredPanel(lines);
+    ['Catch stars and gems, dodge grumpy clouds!', Math.min(24, W/24), '#e8e3ff'],
+    ['Aaryan is BLUE - arrow keys', Math.min(22, W/28), players[0].body],
+    ['Arhaan is ORANGE - A and D keys', Math.min(22, W/28), players[1].body],
+    ['On a phone: touch your astronaut and slide!', Math.min(22, W/28), '#ffffff'],
+    ['', 20, '#fff'],
+    ['Tap or press SPACE to start!', Math.min(26, W/26), '#ffd23f']
+  ]);
 
   drawItem({ type: 'star', x: W*0.2, y: H*0.18 + Math.sin(t/400)*12, spin: t/500, wob: 0 });
   drawItem({ type: 'gem', x: W*0.8, y: H*0.2 + Math.cos(t/400)*12, spin: t/400, wob: 0 });
